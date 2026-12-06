@@ -162,3 +162,9 @@ usernames, and code comments; review them before sharing.
 ## License
 
 MIT — see the LICENSE file.
+
+## Screenshot and demo
+
+![CodeExpiry in action](docs/screenshot.png)
+
+[Watch the short demo (MP4)](docs/demo.mp4). The recording uses synthetic example data.
