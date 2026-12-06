@@ -1,0 +1,122 @@
+{
+  "name": "codeexpiry-deadline-guard",
+  "displayName": "CodeExpiry Deadline Guard",
+  "description": "Give temporary code an expiry date, owner and renewal budget.",
+  "version": "1.0.0",
+  "publisher": "skysheri",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Other",
+    "Linters"
+  ],
+  "keywords": [
+    "todo",
+    "expiry",
+    "technical debt",
+    "deadline"
+  ],
+  "icon": "media/icon.png",
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "bin": {
+    "codeexpiry": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node src/cli.js",
+    "package": "npx --yes @vscode/vsce@4.1.1 package --allow-missing-repository --no-dependencies"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeexpiry.refresh",
+        "title": "CodeExpiry: Refresh Workspace",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeexpiry.insert",
+        "title": "CodeExpiry: Insert Expiry Marker"
+      },
+      {
+        "command": "codeexpiry.export",
+        "title": "CodeExpiry: Export Report"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeexpiry",
+          "title": "CodeExpiry",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeexpiry": [
+        {
+          "id": "codeexpiry.markers",
+          "name": "Expiry markers"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeexpiry.refresh",
+          "when": "view == codeexpiry.markers",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CodeExpiry",
+      "properties": {
+        "codeexpiry.warningDays": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 0,
+          "maximum": 3650,
+          "description": "Warn this many calendar days before expiry (UTC)."
+        },
+        "codeexpiry.maxRenewals": {
+          "type": "integer",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 3650,
+          "description": "Maximum permitted renewals of a marker."
+        },
+        "codeexpiry.renewalDays": {
+          "type": "integer",
+          "default": 14,
+          "minimum": 1,
+          "maximum": 3650,
+          "description": "Days added by the renewal quick fix."
+        }
+      }
+    },
+    "viewsWelcome": [
+      {
+        "view": "codeexpiry.markers",
+        "contents": "No expiry markers found.\n[Insert expiry marker](command:codeexpiry.insert)\n[Refresh workspace](command:codeexpiry.refresh)"
+      }
+    ]
+  },
+  "galleryBanner": {
+    "color": "#17283c",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skysheri/CodeExpiry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/skysheri/CodeExpiry/issues"
+  },
+  "homepage": "https://github.com/skysheri/CodeExpiry"
+}
