@@ -1,0 +1,28 @@
+name: CodeExpiry
+description: Check temporary code deadlines and renewal budgets without printing marker contents.
+branding:
+  icon: clock
+  color: blue
+inputs:
+  root:
+    description: Workspace-relative directory to scan
+    required: false
+    default: '.'
+  warning-days:
+    description: Days before expiry to flag as due soon
+    required: false
+    default: '7'
+  max-renewals:
+    description: Maximum allowed renewal count
+    required: false
+    default: '2'
+runs:
+  using: composite
+  steps:
+    - name: Run CodeExpiry check
+      shell: bash
+      env:
+        INPUT_ROOT: ${{ inputs.root }}
+        INPUT_WARNING_DAYS: ${{ inputs.warning-days }}
+        INPUT_MAX_RENEWALS: ${{ inputs.max-renewals }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action-check.sh"
