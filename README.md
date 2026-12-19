@@ -129,8 +129,10 @@ npm run package
 ```
 
 Open this directory in VS Code and press F5 to launch an Extension Development
-Host. The packaging command downloads the pinned VS Code extension packaging
-tool if needed. There are no application dependencies or compilation steps.
+Host. The packaging command runs a clean install in `packaging/` with lifecycle
+scripts disabled. The lockfile pins VSCE and a patched minimatch. The build
+tools stay outside the VSIX. Run `npm audit --prefix packaging` to review
+them. The extension and CLI have no runtime dependencies.
 
 Install a packaged extension using **Extensions → … → Install from VSIX** or
 the official VS Code CLI.

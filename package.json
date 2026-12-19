@@ -30,7 +30,7 @@
   "scripts": {
     "test": "node --test",
     "check": "node src/cli.js",
-    "package": "npx --yes @vscode/vsce@4.1.1 package --allow-missing-repository --no-dependencies"
+    "package": "npm ci --prefix packaging --ignore-scripts --no-fund --no-audit && node packaging/node_modules/@vscode/vsce/vsce package --allow-missing-repository --no-dependencies"
   },
   "contributes": {
     "commands": [
